@@ -24,7 +24,7 @@ Tool names can carry an environment suffix, for example `assess-legal-risk_devel
 
 | Tool | What it does | Inputs |
 |---|---|---|
-| `assess-legal-risk` | Scores a request: risk level and score, suggested turnaround in days, the reasons behind the score, the lawyer's checklist. Read-only: nothing is created. | `requestType` (required) · `amount` · `urgent` · `personalData` · `outsideEu` · `counterparty` |
+| `assess-legal-risk` | Scores a request: risk level and score, suggested turnaround in business days, the reasons behind the score, the lawyer's checklist. Read-only: nothing is created. | `requestType` (required) · `amount` · `urgent` · `personalData` · `outsideEu` · `counterparty` |
 | `create-legal-request` | Creates the Jira legal ticket with the structured facts, risk labels and due date. Returns the issue key and the due date. | `summary`, `requestType`, `details` (required) · `counterparty` · `amount` · `urgent` · `personalData` · `outsideEu` |
 | `list-legal-requests` | Lists Legal Desk requests with risk level, due date and status, overdue and high-risk first. Read-only. | `view`: `open` (default) · `overdue` · `high_risk` · `all` — `maxResults`: 1 to 50 (default 20) |
 | `get-legal-request` | Returns one request: status, due date, the intake facts, and the risk as recorded on the ticket (the same level `list-legal-requests` shows), with reasons and checklist. If today's rules would rate it differently, `computedLevel` and `levelSource` say so. Read-only. | `issueKey` (required), for example `LEG-12` |
@@ -65,7 +65,8 @@ Always show the reasons returned by the tool rather than recomputing them yourse
    - What amount is at stake, if any?
    - Is there a real deadline?
    - Is personal data involved?
-   - Is the counterparty, or the data transfer, outside the European Union?
+   - Where is the counterparty based, and where will any shared data be stored or sent? (You set `outsideEu`: false for
+     the European Union or the EEA, true otherwise. Do not ask a yes/no legal question.)
 
    "I don't know" is a valid answer: leave the field out rather than guess.
 3. Call `assess-legal-risk` **first**. Show the result as it is: level and score, suggested turnaround, every reason. Do not soften it.
