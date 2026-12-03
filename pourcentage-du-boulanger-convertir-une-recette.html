@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pourcentage du boulanger : convertir une recette (exemple chiffré)</title>
+<meta name="description" content="Pourcentage du boulanger : la farine vaut 100 %. Méthode en 4 étapes pour convertir une recette de pain en quantités pour 30 pâtons, avec exemple chiffré.">
+<link rel="canonical" href="https://rfkbzz.github.io/inble-outils/pourcentage-du-boulanger-convertir-une-recette.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pourquoi la farine vaut-elle 100 % ?", "acceptedAnswer": {"@type": "Answer", "text": "C'est la convention du métier : chaque ingrédient est exprimé par rapport au poids de farine. La recette devient indépendante de la quantité : 65 % d'eau, c'est 650 g pour 1 kg de farine et 16,25 kg pour 25 kg."}}, {"@type": "Question", "name": "Pourquoi le total dépasse-t-il 100 % ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que le dénominateur est le poids de farine, pas le poids total de la pâte. Dans l'exemple, le total fait 168,3 %."}}, {"@type": "Question", "name": "Et si ma recette contient du levain ou du poolish ?", "acceptedAnswer": {"@type": "Answer", "text": "Leur farine et leur eau comptent dans la recette : on calcule l'hydratation totale = (eau de la recette + eau du levain) ÷ (farine de la recette + farine du levain) × 100."}}, {"@type": "Question", "name": "Le pâton est-il le poids du pain cuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Non : le pâton est du poids de pâte crue. Le pain perd de l'eau à la cuisson ; pour viser un poids de pain cuit, divise par (1 − perte). Mesure la perte sur tes propres pains."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14213d;--mut:#5b6478;--acc:#0b6bcb;--ok:#0a7f4f;--line:#e2e6ef}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:760px;margin:0 auto;padding:20px}
+header{padding:28px 0 8px}h1{font-size:1.8rem;line-height:1.2;margin:0 0 8px}p.lead{color:var(--mut);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;font-weight:600;margin:12px 0 6px}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.k{background:#eef4fc;border-radius:12px;padding:14px}.k b{display:block;font-size:1.5rem}.k span{color:var(--mut);font-size:.9rem}
+.k.net{background:#e8f6ef}.k.net b{color:var(--ok)}
+.warn{background:#fff4e0;border:1px solid #f0d49a;border-radius:10px;padding:10px 12px;margin-top:12px;display:none}
+.cta{display:block;background:var(--acc);color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin-top:14px}
+small,.src{color:var(--mut);font-size:.85rem}a{color:var(--acc)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+footer{padding:20px 0 40px;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body><div class="w">
+<header>
+<p><a href="./">← Accueil</a></p>
+<h1>Pourcentage du boulanger : convertir une recette pour 30 pâtons</h1>
+<p class="lead">En boulangerie, on ne multiplie pas une recette « au feeling » : on la convertit avec le pourcentage du boulanger. Voici la méthode complète, avec un exemple chiffré que tu peux refaire à la calculatrice.</p>
+</header>
+<main>
+<section class="card">
+<h2 style="margin-top:0">1. Le principe : la farine vaut toujours 100 %</h2>
+<p>Chaque ingrédient est exprimé en pourcentage du <strong>poids de farine</strong> (et non du poids total de la pâte).</p>
+<p><strong>pourcentage = poids de l'ingrédient ÷ poids de farine × 100</strong></p>
+</section>
+<section class="card">
+<h2 style="margin-top:0">2. Exemple : de la recette en grammes aux pourcentages</h2>
+<p>Recette de départ (valeurs d'exemple) : farine 1 000 g, eau 650 g, sel 18 g, levure fraîche 15 g.</p>
+<table>
+<tr><th>Ingrédient</th><th>Poids</th><th>Calcul</th><th>Pourcentage</th></tr>
+<tr><td>Farine</td><td>1 000 g</td><td>référence</td><td>100 %</td></tr>
+<tr><td>Eau</td><td>650 g</td><td>650 ÷ 1 000 × 100</td><td>65 %</td></tr>
+<tr><td>Sel</td><td>18 g</td><td>18 ÷ 1 000 × 100</td><td>1,8 %</td></tr>
+<tr><td>Levure</td><td>15 g</td><td>15 ÷ 1 000 × 100</td><td>1,5 %</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>1 683 g</strong></td><td></td><td><strong>168,3 %</strong></td></tr>
+</table>
+</section>
+<section class="card">
+<h2 style="margin-top:0">3. Passer à 30 pâtons de 350 g, en 4 étapes</h2>
+<ol>
+<li><strong>Poids de pâte</strong> = 30 × 350 g = 10 500 g.</li>
+<li><strong>Total des pourcentages</strong> = 168,3 %.</li>
+<li><strong>Farine</strong> = 10 500 ÷ 168,3 × 100 ≈ <strong>6 239 g</strong>.</li>
+<li><strong>Chaque ingrédient</strong> = farine × pourcentage : eau 6 239 × 0,65 ≈ <strong>4 055 g</strong>, sel ≈ <strong>112 g</strong>, levure ≈ <strong>94 g</strong>.</li>
+</ol>
+<p>Contrôle : 6 239 + 4 055 + 112 + 94 = 10 500 g. Si ça ne retombe pas à quelques grammes près, une étape est fausse.</p>
+<p>350 g, c'est un pâton de baguette : pour une baguette cuite de 300 g avec 14 % de perte à la cuisson (valeur d'usage, pèse tes propres pains), 300 ÷ 0,86 ≈ 349 g.</p>
+</section>
+<section class="card">
+<h2 style="margin-top:0">4. L'erreur qu'on voit tout le temps</h2>
+<p>Diviser par le poids total de la pâte au lieu du poids de farine. Résultat : des pourcentages « classiques » qui font 100 %, et une recette impossible à convertir. Le dénominateur est <strong>toujours</strong> la farine.</p>
+</section>
+<section class="card">
+<h2 style="margin-top:0">Questions fréquentes</h2>
+<h3>Pourquoi la farine vaut-elle 100 % ?</h3><p>C'est la convention du métier : chaque ingrédient est exprimé par rapport au poids de farine. La recette devient indépendante de la quantité : 65 % d'eau, c'est 650 g pour 1 kg de farine et 16,25 kg pour 25 kg.</p><h3>Pourquoi le total dépasse-t-il 100 % ?</h3><p>Parce que le dénominateur est le poids de farine, pas le poids total de la pâte. Dans l'exemple, le total fait 168,3 %.</p><h3>Et si ma recette contient du levain ou du poolish ?</h3><p>Leur farine et leur eau comptent dans la recette : on calcule l'hydratation totale = (eau de la recette + eau du levain) ÷ (farine de la recette + farine du levain) × 100.</p><h3>Le pâton est-il le poids du pain cuit ?</h3><p>Non : le pâton est du poids de pâte crue. Le pain perd de l'eau à la cuisson ; pour viser un poids de pain cuit, divise par (1 − perte). Mesure la perte sur tes propres pains.</p>
+</section>
+<section class="card">
+<h2 style="margin-top:0">Aller plus loin</h2>
+<p>Ce guide est tiré du chapitre 13 de <strong>« Boulangerie professionnelle, pas à pas »</strong> (ebook Kindle, Rafik Bou Azza) : matières premières, fermentation, pétrissage, cuisson, hygiène HACCP, calculs, gestion de la boutique, avec exercices corrigés.</p>
+<a class="cta" href="https://www.amazon.fr/dp/B0HTM5JQR2">Voir le livre sur Amazon.fr</a>
+</section>
+</main>
+<footer>
+<p><a href="./">Accueil</a> · <a href="mentions-legales.html">Mentions légales</a> · Site édité par Rafik Bouazza, entrepreneur individuel · Aucun cookie, aucun traceur.</p>
+</footer>
+</div></body></html>
