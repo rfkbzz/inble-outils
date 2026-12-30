@@ -1,0 +1,70 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <title>Votre carnet bonus : 10 grilles de mots fléchés souvenirs</title>
+  <meta name="robots" content="noindex">
+  <style>
+    body { font: 21px/1.55 Georgia, serif; max-width: 720px; margin: 0 auto; padding: 20px; color: #222; }
+    h1 { font-size: 1.7em; line-height: 1.2; margin: .45em 0; }
+    p { margin: .7em 0; }
+    img { display: block; box-sizing: border-box; max-width: 100%; height: auto; margin: 1.4em auto; border: 1px solid #bbb; }
+    .action { display: block; box-sizing: border-box; text-align: center; padding: 12px 16px; border: 2px solid #8a3b12; border-radius: 8px; color: #752f0e; font-weight: bold; text-decoration: underline; text-underline-offset: .15em; }
+    .dl { margin-top: 20px; color: #fff; background: #8a3b12; font-size: 1.2em; }
+    a:focus-visible { outline: 3px solid #222; outline-offset: 4px; }
+    .details { text-align: center; font-size: 18px; }
+    .livre { margin: 18px 0 0; padding: 14px; background: #f6f1e7; border-radius: 8px; }
+    .livre p { margin: 0 0 8px; text-align: center; }
+    footer { border-top: 1px solid #bbb; padding-top: 12px; font: 16px/1.5 Arial, sans-serif; color: #444; }
+    footer a { color: #752f0e; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="titre">Votre carnet offert : 10 grilles de mots fléchés souvenirs</h1>
+    <p>Retrouvez les souvenirs de 1960 à 1964 dans dix grilles à grandes cases, avec leurs solutions.</p>
+    <a class="action dl" id="carnet" href="carnet-mots-fleches-souvenirs.pdf">Ouvrir mes 10 grilles gratuites</a>
+    <p class="details">PDF à imprimer en A4, sans inscription.</p>
+    <section class="livre" aria-label="Le livre de mots fléchés">
+      <p>Pour continuer à jouer, découvrez le livre <strong id="edition">Années 60</strong>.</p>
+      <a class="action" id="amazon" href="https://www.amazon.fr/dp/B0HSW51L5Y">Voir le livre sur Amazon</a>
+    </section>
+    <img src="apercu-p4.png" alt="Aperçu de la grille n° 2 du carnet, consacrée à l’année 1960">
+  </main>
+  <footer>
+    <p>Rafik Bou Azza · Inble Jeux</p>
+    <p><a href="https://rfkbzz.github.io/inble-outils/mentions-legales.html">Mentions légales du site</a> · Les visites et les clics sont comptés sans cookie avec <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>.</p>
+  </footer>
+  <script>
+    const editions = {
+      '50': { nom: 'Années 50', asin: 'B0HXCNTLTW', suite: '60r' },
+      '60r': { nom: 'Années 60', asin: 'B0HSW51L5Y', suite: '70' },
+      '70': { nom: 'Années 70', asin: 'B0HT7NFMB5', suite: '80' },
+      '80': { nom: 'Années 80', asin: 'B0HT7WBYRK', suite: '70' }
+    };
+    const sourceDemandee = new URLSearchParams(location.search).get('l');
+    const arriveeLivre = Object.hasOwn(editions, sourceDemandee);
+    const source = arriveeLivre || ['pin', 'goo'].includes(sourceDemandee) ? sourceDemandee : 'direct';
+    const amazon = document.getElementById('amazon');
+
+    if (arriveeLivre) {
+      const edition = editions[source];
+      document.getElementById('titre').textContent = 'Merci d’avoir joué avec «\u00a0' + edition.nom + '\u00a0»\u00a0!';
+      const suite = editions[edition.suite];
+      document.getElementById('edition').textContent = suite.nom;
+      amazon.href = 'https://www.amazon.fr/dp/' + suite.asin;
+    }
+
+    document.getElementById('carnet').dataset.goatcounterClick = 'telechargement?l=' + source;
+    amazon.dataset.goatcounterClick = 'clic-amazon?l=' + source;
+    amazon.dataset.goatcounterNoSession = '1';
+    window.goatcounter = {
+      path: () => location.pathname + '?l=' + source,
+      referrer: ''
+    };
+  </script>
+  <script data-goatcounter="https://in26ble.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
